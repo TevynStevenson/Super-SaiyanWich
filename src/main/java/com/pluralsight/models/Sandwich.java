@@ -202,6 +202,24 @@ public class Sandwich extends Product {
         return cheeseTotal;
     }
 
+    //Add method for getting the total price of everything
+    private BigDecimal calculateTotalPrice() {
+
+        //Initialize totalPrice variable
+        BigDecimal totalPrice = BigDecimal.ZERO;
+
+        //Add the base price of the sandwich
+        totalPrice = totalPrice.add(calculateBasePrice());
+
+        //Add the total price of the meats
+        totalPrice = totalPrice.add(calculateMeatPrice());
+
+        //Add the total price for the cheeses
+        totalPrice = totalPrice.add(calculateCheesePrice());
+
+        return totalPrice;
+    }
+
     // ToString
     @Override
     public String toString() {
@@ -216,7 +234,7 @@ public class Sandwich extends Product {
                 Cheeses:        %s
                 Toppings:       %s
                 Sauces:         %s
-                Sides:          %s
+                Side:           %s
                 Toasted:        %s
                 ------------------------------------
                 Total Price:    $%s
