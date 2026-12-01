@@ -3,7 +3,7 @@ package com.pluralsight.models;
 import java.math.BigDecimal;
 import java.util.List;
 
-public class Sandwich {
+public class Sandwich extends Product {
 
     private String bread;
     private int size;
@@ -23,6 +23,7 @@ public class Sandwich {
                     List<String> sauces,
                     BigDecimal totalPrice,
                     boolean toasted) {
+        super(totalPrice);
 
         this.bread = bread;
         this.size = size;
