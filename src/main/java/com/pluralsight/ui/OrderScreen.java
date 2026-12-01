@@ -148,6 +148,9 @@ public class OrderScreen {
 
         Drink drink = new Drink(BigDecimal.ZERO, size, flavor);
 
+        //Calculate the drink price
+        drink.setPrice(drink.calculateDrinkPrice());
+
         System.out.println(drink);
     }
 
