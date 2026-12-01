@@ -122,6 +122,7 @@ public class Sandwich extends Product {
 
 
     // Calculate Base Sandwich Price
+    //4" - 5.50  8" - 7.00  12" - 8.50
     private BigDecimal calculateBasePrice() {
 
         return switch (size) {
@@ -132,28 +133,64 @@ public class Sandwich extends Product {
         };
     }
 
+    //Calculate price by meats
+    private BigDecimal calculateMeatPrice() {
 
+        //Add meatTotal variable
+        //4" 1.00  8" 2.00  12" 3.00
+        //Extra meat
+        //4"- .50  8" - 1.00  12" - 1.50
+        BigDecimal meatTotal = BigDecimal.ZERO;
+
+        //Add for loop to run through list of meats
+        for (String meat : meats) {
+
+            //Add if statement to see if its extra meat
+            //Initialize switch statement for extra and regular meat
+            if (meat.startsWith("Extra")) {
+                // Extra meat prices
+                //Switch(size) to change between 4",8", and 12"
+                meatTotal = meatTotal.add(switch (size) {
+                    case 4 -> new BigDecimal("0.50");
+                    case 8 -> new BigDecimal("1.00");
+                    case 12 -> new BigDecimal("1.50");
+                    default -> BigDecimal.ZERO;
+                });
+
+            } else {
+                // Regular meat prices
+                meatTotal = meatTotal.add(switch (size) {
+                    case 4 -> new BigDecimal("1.00");
+                    case 8 -> new BigDecimal("2.00");
+                    case 12 -> new BigDecimal("3.00");
+                    default -> BigDecimal.ZERO;
+                });
+            }
+        }
+
+        return meatTotal;
+    }
 
     // ToString
     @Override
     public String toString() {
         return """
-
-            ====================================
-                  YOUR SANDWICH DETAILS
-            ====================================
-            Bread:          %s
-            Size:           %d inch
-            Meats:          %s
-            Cheeses:        %s
-            Toppings:       %s
-            Sauces:         %s
-            Sides:          %s
-            Toasted:        %s
-            ------------------------------------
-            Total Price:    $%s
-            ====================================
-            """.formatted(
+                
+                ====================================
+                      YOUR SANDWICH DETAILS
+                ====================================
+                Bread:          %s
+                Size:           %d inch
+                Meats:          %s
+                Cheeses:        %s
+                Toppings:       %s
+                Sauces:         %s
+                Sides:          %s
+                Toasted:        %s
+                ------------------------------------
+                Total Price:    $%s
+                ====================================
+                """.formatted(
                 bread,
                 size,
                 meats,
