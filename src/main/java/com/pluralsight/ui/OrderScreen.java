@@ -1,6 +1,7 @@
 package com.pluralsight.ui;
 
 import com.pluralsight.SuperSaiyanWichApp;
+import com.pluralsight.models.Chips;
 import com.pluralsight.models.Drink;
 import com.pluralsight.models.Sandwich;
 import com.pluralsight.models.Toppings;
@@ -152,7 +153,23 @@ public class OrderScreen {
 
     //Add method for chips
     public static void addChips() {
-        System.out.println("Adding Chips...");
+
+        // Get chip selection
+        String chips = ChipScreen.selectChips();
+
+        // Initialize chip price
+        BigDecimal chipPrice = BigDecimal.ZERO;
+
+        // Check if customer selected chips
+        if (!chips.equals("No Chips")) {
+            chipPrice = new BigDecimal("1.50");
+        }
+
+        // Create new Chips object
+        Chips userChips = new Chips(chips, chipPrice);
+
+        // Display chips
+        System.out.println(userChips);
     }
 
     //Add method for checking out
