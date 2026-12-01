@@ -1,6 +1,7 @@
 package com.pluralsight.ui;
 
 import com.pluralsight.SuperSaiyanWichApp;
+import com.pluralsight.models.Drink;
 import com.pluralsight.models.Sandwich;
 
 import java.math.BigDecimal;
@@ -109,6 +110,9 @@ public class OrderScreen {
         //Initialize sauces variable to add to the sandwich
         List<String> sauces = SandwichScreen.selectSauces();
 
+        //Initialize sides variables to add to the sandwich
+        List<String> sides = SandwichScreen.selectSides();
+
         //Initialize if the sandwich was toasted, add to the sandwich
         boolean toasted = SandwichScreen.selectToasted();
 
@@ -120,18 +124,29 @@ public class OrderScreen {
                 cheeses,
                 toppings,
                 sauces,
+                sides,
                 BigDecimal.ZERO,
                 toasted
         );
 
-        System.out.println(userSandwich);
-        SandwichScreen.anotherSandwich();
-    }
 
+        //Print out the first user sandwich
+        System.out.println(userSandwich);
+
+        //Ask user if they want another sandwich
+        SandwichScreen.anotherSandwich();
+
+    }
 
     //Add method for a drink
     public static void addDrink() {
-        System.out.println("Adding Drink...");
+        String size =  DrinkScreen.selectSize();
+
+        List<String> flavor = DrinkScreen.selectFlavor();
+
+        Drink drink = new Drink(BigDecimal.ZERO, size, flavor);
+
+        System.out.println(drink);
     }
 
     //Add method for chips

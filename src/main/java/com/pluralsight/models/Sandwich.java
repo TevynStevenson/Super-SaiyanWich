@@ -11,6 +11,7 @@ public class Sandwich extends Product {
     private List<String> cheeses;
     private List<String> toppings;
     private List<String> sauces;
+    private List<String> sides;
     private BigDecimal totalPrice;
     private boolean toasted;
 
@@ -21,6 +22,7 @@ public class Sandwich extends Product {
                     List<String> cheeses,
                     List<String> toppings,
                     List<String> sauces,
+                    List<String> sides,
                     BigDecimal totalPrice,
                     boolean toasted) {
         super(totalPrice);
@@ -31,6 +33,7 @@ public class Sandwich extends Product {
         this.cheeses = cheeses;
         this.toppings = toppings;
         this.sauces = sauces;
+        this.sides = sides;
         this.totalPrice = totalPrice;
         this.toasted = toasted;
     }
@@ -89,6 +92,15 @@ public class Sandwich extends Product {
         this.sauces = sauces;
     }
 
+    //Sides
+    public List<String> getSides() {
+        return sides;
+    }
+
+    public void setSides(List<String> sides) {
+        this.sides = sides;
+    }
+
     // Total Price
     public BigDecimal getTotalPrice() {
         return totalPrice;
@@ -119,6 +131,7 @@ public class Sandwich extends Product {
                 Cheeses: %s
                 Toppings: %s
                 Sauces: %s
+                Sides: %s
                 Toasted: %s
                 Total Price: $%s
                 ============================
@@ -129,6 +142,7 @@ public class Sandwich extends Product {
                 cheeses,
                 toppings,
                 sauces,
+                sides,
                 toasted ? "Yes" : "No",
                 totalPrice
         );

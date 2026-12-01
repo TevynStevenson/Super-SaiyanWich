@@ -26,19 +26,16 @@ public class SandwichScreen {
 
         //Add switch statement
         //Come back to*******
-        switch (choice) {
-            case 1:
-                return "White";
-            case 2:
-                return "Wheat";
-            case 3:
-                return "Rye";
-            case 4:
-                return "Wrap";
-            default:
+        return switch (choice) {
+            case 1 -> "White";
+            case 2 -> "Wheat";
+            case 3 -> "Rye";
+            case 4 -> "Wrap";
+            default -> {
                 System.out.println("Invalid selection.");
-                return selectBread();
-        }
+                yield selectBread();
+            }
+        };
     }
 
     // Select Size
@@ -57,17 +54,15 @@ public class SandwichScreen {
 
         //Add switch statement for choices
         //Come back to ****
-        switch (choice) {
-            case 1:
-                return 4;
-            case 2:
-                return 8;
-            case 3:
-                return 12;
-            default:
+        return switch (choice) {
+            case 1 -> 4;
+            case 2 -> 8;
+            case 3 -> 12;
+            default -> {
                 System.out.println("Invalid selection.");
-                return selectSize();
-        }
+                yield selectSize();
+            }
+        };
     }
 
     // Select Meats
@@ -382,6 +377,67 @@ public class SandwichScreen {
         return sauces;
     }
 
+    //Select sides
+    public static List<String> selectSides() {
+
+        //Initialize List for sides
+        //List<String>
+        List<String> sides = new ArrayList<>();
+
+        //Add boolean
+        boolean addingSides = true;
+
+        //Add while loop to keep the side menu running
+        while (addingSides) {
+
+            //Prompt user to enter selection of sides
+            System.out.println("""
+                    Select your side:
+                    --1 Per Order--
+                    1) Au Jus
+                    2) Sauce
+                    3) Pasta Salad
+                    4) Soup
+                    5) Onion Rings""");
+
+            //Save users input
+            int choice = sc.nextInt();
+
+            //Add switch statement for selection of choices
+            switch (choice) {
+                case 1:
+                    sides.add("Au Jus");
+                    addingSides = false;
+                    break;
+                case 2:
+                    sides.add("Sauces");
+                    addingSides = false;
+                    break;
+                case 3:
+                    sides.add("Pasta");
+                    addingSides = false;
+                case 4:
+                    sides.add("Soup");
+                    addingSides = false;
+                case 5:
+                    sides.add("Onion Rings");
+                    addingSides = false;
+                    break;
+                case 6:
+                    System.out.println("No added sides");
+                    addingSides = false;
+                    break;
+                case 0:
+                    addingSides = false;
+                    break;
+                default:
+                    System.out.println("Invalid selection.");
+            }
+
+        }
+        return sides;
+    }
+
     // Select Toasted
     public static boolean selectToasted() {
 
@@ -397,15 +453,14 @@ public class SandwichScreen {
 
         //Add switch statement for choices
         //Come back to
-        switch (choice) {
-            case 1:
-                return true;
-            case 2:
-                return false;
-            default:
+        return switch (choice) {
+            case 1 -> true;
+            case 2 -> false;
+            default -> {
                 System.out.println("Invalid selection.");
-                return selectToasted();
-        }
+                yield selectToasted();
+            }
+        };
     }
 
     //Add method for if the user wants to input another sandwich
