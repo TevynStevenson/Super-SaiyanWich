@@ -16,7 +16,7 @@ public class SuperSaiyanWichApp {
 
     //Add exit method to close Super Saiyan-Wich
     public static void exit(){
-        System.out.println("Exiting Super Saiyan-Wich");
+        System.out.println("Thank you for visiting Super Saiyan-Wich");
         System.exit(0);
     }
 }

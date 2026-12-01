@@ -1,5 +1,10 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.SuperSaiyanWichApp;
+import com.pluralsight.models.Sandwich;
+
+import java.math.BigDecimal;
+import java.util.List;
 import java.util.Scanner;
 
 public class OrderScreen {
@@ -56,6 +61,23 @@ public class OrderScreen {
                 case 0:
                     cancelOrder();
                     orderRunning = false;
+
+                    // Ask if customer wants to exit the application
+                    System.out.println("""
+                            Would you like to exit the Super Saiyan-Wich App?
+                            1) Yes
+                            2) No""");
+
+                    //Save users input
+                    int answer = sc.nextInt();
+
+                    //Add if statement for if the user wants to exit completely
+                    if (answer == 1) {
+                        SuperSaiyanWichApp.exit();
+                    } else if (answer == 2) {
+                        SuperSaiyanWichApp.start();
+                    }
+
                     break;
 
                 default:
@@ -67,8 +89,45 @@ public class OrderScreen {
     //Add method for a sandwich
     //Go inside sandwich class
     public static void addSandwich() {
-        System.out.println("Adding Sandwich...");
+
+        //Select bread method
+        //Initialize bread variable to add to the sandwich
+        String bread = SandwichScreen.selectBread();
+
+        //Initialize size variable to add to the sandwich
+        int size = SandwichScreen.selectSize();
+
+        //Initialize meats variable to add to the sandwich
+        List<String> meats = SandwichScreen.selectMeat();
+
+        //Initialize cheeses variable to add to the sandwich
+        List<String> cheeses = SandwichScreen.selectCheese();
+
+        //Initialize toppings variable to add to the sandwich
+        List<String> toppings = SandwichScreen.selectToppings();
+
+        //Initialize sauces variable to add to the sandwich
+        List<String> sauces = SandwichScreen.selectSauces();
+
+        //Initialize if the sandwich was toasted, add to the sandwich
+        boolean toasted = SandwichScreen.selectToasted();
+
+        // Create Sandwich
+        Sandwich userSandwich = new Sandwich(
+                bread,
+                size,
+                meats,
+                cheeses,
+                toppings,
+                sauces,
+                BigDecimal.ZERO,
+                toasted
+        );
+
+        System.out.println(userSandwich);
+        SandwichScreen.anotherSandwich();
     }
+
 
     //Add method for a drink
     public static void addDrink() {
