@@ -171,6 +171,37 @@ public class Sandwich extends Product {
         return meatTotal;
     }
 
+    //Add method for calculating the cheese prices
+    //4" - .75  8" - 1.50  12" 2.25
+    private BigDecimal calculateCheesePrice() {
+
+        //Initialize cheeseTotal variable
+        BigDecimal cheeseTotal = BigDecimal.ZERO;
+
+        //Add for loop to cycle through list of cheeses
+        for (String cheese : cheeses) {
+
+            //Add if statement for extras
+            if (cheese.startsWith("Extra")) {
+                cheeseTotal = cheeseTotal.add(switch (size) {
+                    case 4 -> new BigDecimal("0.30");
+                    case 8 -> new BigDecimal("0.60");
+                    case 12 -> new BigDecimal("0.90");
+                    default -> BigDecimal.ZERO;
+                });
+
+            } else {
+                cheeseTotal = cheeseTotal.add(switch(size){
+                    case 4 -> new BigDecimal("0.75");
+                    case 8 -> new BigDecimal("1.50");
+                    case 12 -> new BigDecimal("2.25");
+                    default -> BigDecimal.ZERO;
+                });
+            }
+        }
+        return cheeseTotal;
+    }
+
     // ToString
     @Override
     public String toString() {
