@@ -120,6 +120,20 @@ public class Sandwich extends Product {
         this.toasted = toasted;
     }
 
+
+    // Calculate Base Sandwich Price
+    private BigDecimal calculateBasePrice() {
+
+        return switch (size) {
+            case 4 -> new BigDecimal("5.50");
+            case 8 -> new BigDecimal("7.00");
+            case 12 -> new BigDecimal("8.50");
+            default -> BigDecimal.ZERO;
+        };
+    }
+
+
+
     // ToString
     @Override
     public String toString() {
