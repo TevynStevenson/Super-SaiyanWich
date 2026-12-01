@@ -1,5 +1,8 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.models.Toppings;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -248,68 +251,73 @@ public class SandwichScreen {
     }
 
     // Select Regular Toppings
-    public static List<String> selectToppings() {
+    public static List<Toppings> selectToppings() {
 
-        //Initialize List for toppings
-        //List<String> toppings
-        List<String> toppings = new ArrayList<>();
+        // Initialize list for toppings
+        List<Toppings> toppings = new ArrayList<>();
 
-        //Initialize boolean statement
         boolean addingToppings = true;
 
-        //Add while loop to keep app running until exited
         while (addingToppings) {
 
-            //Prompt user for selection
             System.out.println("""
-                    Select your toppings:
-                    1) Lettuce
-                    2) Peppers
-                    3) Onions
-                    4) Tomatoes
-                    5) Jalapenos
-                    6) Cucumbers
-                    7) Pickles
-                    8) Guacamole
-                    9) Mushrooms
-                    0) Done
-                    """);
+                Select your toppings:
+                1) Lettuce
+                2) Peppers
+                3) Onions
+                4) Tomatoes
+                5) Jalapenos
+                6) Cucumbers
+                7) Pickles
+                8) Guacamole
+                9) Mushrooms
+                0) Done
+                """);
 
-            //Save users input
             int choice = sc.nextInt();
 
-            //Add switch statement for options
             switch (choice) {
+
                 case 1:
-                    toppings.add("Lettuce");
+                    toppings.add(new Toppings("Lettuce", new BigDecimal("0.00")));
                     break;
+
                 case 2:
-                    toppings.add("Peppers");
+                    toppings.add(new Toppings("Peppers", new BigDecimal("0.00")));
                     break;
+
                 case 3:
-                    toppings.add("Onions");
+                    toppings.add(new Toppings("Onions", new BigDecimal("0.00")));
                     break;
+
                 case 4:
-                    toppings.add("Tomatoes");
+                    toppings.add(new Toppings("Tomatoes", new BigDecimal("0.00")));
                     break;
+
                 case 5:
-                    toppings.add("Jalapenos");
+                    toppings.add(new Toppings("Jalapenos", new BigDecimal("0.00")));
                     break;
+
                 case 6:
-                    toppings.add("Cucumbers");
+                    toppings.add(new Toppings("Cucumbers", new BigDecimal("0.00")));
                     break;
+
                 case 7:
-                    toppings.add("Pickles");
+                    toppings.add(new Toppings("Pickles", new BigDecimal("0.00")));
                     break;
+
                 case 8:
-                    toppings.add("Guacamole");
+                    toppings.add(new Toppings("Guacamole", new BigDecimal("0.00")));
                     break;
+
                 case 9:
-                    toppings.add("Mushrooms");
+                    toppings.add(new Toppings("Mushrooms", new BigDecimal("0.00")));
                     break;
+
                 case 0:
                     addingToppings = false;
                     break;
+
                 default:
                     System.out.println("Invalid selection.");
             }
@@ -416,9 +424,11 @@ public class SandwichScreen {
                 case 3:
                     sides.add("Pasta");
                     addingSides = false;
+                    break;
                 case 4:
                     sides.add("Soup");
                     addingSides = false;
+                    break;
                 case 5:
                     sides.add("Onion Rings");
                     addingSides = false;

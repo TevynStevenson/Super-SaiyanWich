@@ -3,6 +3,7 @@ package com.pluralsight.ui;
 import com.pluralsight.SuperSaiyanWichApp;
 import com.pluralsight.models.Drink;
 import com.pluralsight.models.Sandwich;
+import com.pluralsight.models.Toppings;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -105,7 +106,7 @@ public class OrderScreen {
         List<String> cheeses = SandwichScreen.selectCheese();
 
         //Initialize toppings variable to add to the sandwich
-        List<String> toppings = SandwichScreen.selectToppings();
+        List<Toppings> toppings = SandwichScreen.selectToppings();
 
         //Initialize sauces variable to add to the sandwich
         List<String> sauces = SandwichScreen.selectSauces();

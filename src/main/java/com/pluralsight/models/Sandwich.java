@@ -9,7 +9,7 @@ public class Sandwich extends Product {
     private int size;
     private List<String> meats;
     private List<String> cheeses;
-    private List<String> toppings;
+    private List<Toppings> toppings;
     private List<String> sauces;
     private List<String> sides;
     private BigDecimal totalPrice;
@@ -20,11 +20,12 @@ public class Sandwich extends Product {
                     int size,
                     List<String> meats,
                     List<String> cheeses,
-                    List<String> toppings,
+                    List<Toppings> toppings,
                     List<String> sauces,
                     List<String> sides,
                     BigDecimal totalPrice,
                     boolean toasted) {
+
         super(totalPrice);
 
         this.bread = bread;
@@ -75,11 +76,11 @@ public class Sandwich extends Product {
     }
 
     // Toppings
-    public List<String> getToppings() {
+    public List<Toppings> getToppings() {
         return toppings;
     }
 
-    public void setToppings(List<String> toppings) {
+    public void setToppings(List<Toppings> toppings) {
         this.toppings = toppings;
     }
 
@@ -92,7 +93,7 @@ public class Sandwich extends Product {
         this.sauces = sauces;
     }
 
-    //Sides
+    // Sides
     public List<String> getSides() {
         return sides;
     }
@@ -123,19 +124,22 @@ public class Sandwich extends Product {
     @Override
     public String toString() {
         return """
-                
-                ===== Sandwich Details =====
-                Bread: %s
-                Size: %d inch
-                Meats: %s
-                Cheeses: %s
-                Toppings: %s
-                Sauces: %s
-                Sides: %s
-                Toasted: %s
-                Total Price: $%s
-                ============================
-                """.formatted(
+
+            ====================================
+                  YOUR SANDWICH DETAILS
+            ====================================
+            Bread:          %s
+            Size:           %d inch
+            Meats:          %s
+            Cheeses:        %s
+            Toppings:       %s
+            Sauces:         %s
+            Sides:          %s
+            Toasted:        %s
+            ------------------------------------
+            Total Price:    $%s
+            ====================================
+            """.formatted(
                 bread,
                 size,
                 meats,
@@ -144,7 +148,7 @@ public class Sandwich extends Product {
                 sauces,
                 sides,
                 toasted ? "Yes" : "No",
-                totalPrice
+                totalPrice.setScale(2)
         );
     }
 }
