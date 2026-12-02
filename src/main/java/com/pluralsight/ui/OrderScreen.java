@@ -131,6 +131,9 @@ public class OrderScreen {
                 toasted
         );
 
+        //Calculate the total price
+        userSandwich.setTotalPrice(userSandwich.calculateTotalPrice());
+
 
         //Print out the first user sandwich
         System.out.println(userSandwich);

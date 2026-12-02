@@ -123,7 +123,7 @@ public class Sandwich extends Product {
 
     // Calculate Base Sandwich Price
     //4" - 5.50  8" - 7.00  12" - 8.50
-    private BigDecimal calculateBasePrice() {
+    public BigDecimal calculateBasePrice() {
 
         return switch (size) {
             case 4 -> new BigDecimal("5.50");
@@ -134,7 +134,7 @@ public class Sandwich extends Product {
     }
 
     //Calculate price by meats
-    private BigDecimal calculateMeatPrice() {
+    public BigDecimal calculateMeatPrice() {
 
         //Add meatTotal variable
         //4" 1.00  8" 2.00  12" 3.00
@@ -173,7 +173,7 @@ public class Sandwich extends Product {
 
     //Add method for calculating the cheese prices
     //4" - .75  8" - 1.50  12" 2.25
-    private BigDecimal calculateCheesePrice() {
+    public BigDecimal calculateCheesePrice() {
 
         //Initialize cheeseTotal variable
         BigDecimal cheeseTotal = BigDecimal.ZERO;
@@ -203,7 +203,7 @@ public class Sandwich extends Product {
     }
 
     //Add method for getting the total price of everything
-    private BigDecimal calculateTotalPrice() {
+    public BigDecimal calculateTotalPrice() {
 
         //Initialize totalPrice variable
         BigDecimal totalPrice = BigDecimal.ZERO;

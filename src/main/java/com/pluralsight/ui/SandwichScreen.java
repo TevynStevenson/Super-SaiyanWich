@@ -128,7 +128,7 @@ public class SandwichScreen {
                         meats.add("Extra Salami");
                     break;
                 case 4:
-                    meats.add("Extra Roast Beef");
+                    meats.add("Roast Beef");
 
                     //Prompt user to input if they want extra Roast Beef
                     System.out.println("Would you like extra? ");
@@ -237,7 +237,7 @@ public class SandwichScreen {
                     System.out.println("Would you like extra? ");
                     sc.nextLine();
                     if (sc.nextLine().equals("Yes"))
-                        cheeses.add(" Extra PepperJack");
+                        cheeses.add("Extra PepperJack");
                     break;
                 case 0:
                     addingCheese = false;
@@ -406,7 +406,8 @@ public class SandwichScreen {
                     2) Sauce
                     3) Pasta Salad
                     4) Soup
-                    5) Onion Rings""");
+                    5) Onion Rings
+                    6) No Side""");
 
             //Save users input
             int choice = sc.nextInt();
