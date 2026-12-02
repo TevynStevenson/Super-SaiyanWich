@@ -71,7 +71,7 @@ public class Receipt implements ReceiptWriter {
     //Save the receipt text to a file
     //Must override from Receipt interface
     @Override
-    public void saveReceipt() {
+    public boolean saveReceipt() {
 
         //BufferedWriter/FileWriter
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
