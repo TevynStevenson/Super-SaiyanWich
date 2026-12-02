@@ -25,6 +25,7 @@ public class Receipt implements ReceiptWriter {
     private final List<Product> orderItems;
     private final BigDecimal totalPrice;
     private final LocalDateTime createdAt;
+    private final int customerId;
 
     //Constructor for receipt
     public Receipt(List<Product> orderItems, BigDecimal totalPrice) {
