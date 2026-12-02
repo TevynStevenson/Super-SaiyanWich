@@ -28,4 +28,10 @@ public class Customer {
         this.customerId = customerId;
     }
 
+    //Add method to place an order
+    public Order placeOrder(){
+        Order order = new Order(this);
+        return order;
+    }
+
 }
