@@ -21,10 +21,10 @@ public class Receipt implements ReceiptWriter {
             DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm a");
 
     //Variables for the components of receipt
-    private String fileName;
-    private List<Product> orderItems;
-    private BigDecimal totalPrice;
-    private LocalDateTime createdAt;
+    private final String fileName;
+    private final List<Product> orderItems;
+    private final BigDecimal totalPrice;
+    private final LocalDateTime createdAt;
 
     //Constructor for receipt
     public Receipt(List<Product> orderItems, BigDecimal totalPrice) {
