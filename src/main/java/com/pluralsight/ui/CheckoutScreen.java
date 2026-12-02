@@ -2,6 +2,7 @@ package com.pluralsight.ui;
 
 import com.pluralsight.SuperSaiyanWichApp;
 import com.pluralsight.models.Product;
+import com.pluralsight.util.Receipt;
 
 import java.math.BigDecimal;
 
@@ -35,13 +36,15 @@ public class CheckoutScreen extends OrderScreen {
         System.out.println("""
 
                 What would you like to do?
-                1) Cancel Order""");
+                1) Confirm Order
+                2) Cancel Order""");
 
         //Save users input
         int choice = sc.nextInt();
 
         switch (choice) {
-            case 1 -> cancelOrder();
+            case 1 -> confirmOrder();
+            case 2 -> cancelOrder();
             default -> {
                 System.out.println("Invalid choice. Please try again.");
                 displayOrderDetails();
@@ -65,6 +68,26 @@ public class CheckoutScreen extends OrderScreen {
         System.out.printf("ORDER TOTAL: $%s%n", total.setScale(2));
 
         return total;
+    }
+
+    //Add method for confirming the order and saving a receipt
+    public static void confirmOrder() {
+
+        //Initialize variable for total
+        //BigDecimal
+        BigDecimal total = displayTotalPrice();
+        Receipt receipt = new Receipt(orderItems, total);
+
+        //Save the receipt to receipt file
+        receipt.saveReceipt();
+
+        //Print confirm message
+        System.out.println("Order confirmed.");
+        System.out.println("Receipt saved to: " + receipt.getFileName());
+
+        //The order is complete. Return to the home screen
+        orderItems.clear();
+        SuperSaiyanWichApp.start();
     }
 
     //Add method for cancelling the order
