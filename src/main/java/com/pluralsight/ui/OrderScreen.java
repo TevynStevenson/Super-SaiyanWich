@@ -3,14 +3,19 @@ package com.pluralsight.ui;
 import com.pluralsight.SuperSaiyanWichApp;
 import com.pluralsight.models.Chips;
 import com.pluralsight.models.Drink;
+import com.pluralsight.models.Product;
 import com.pluralsight.models.Sandwich;
 import com.pluralsight.models.Toppings;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class OrderScreen {
+
+    // Holds every product the customer adds to the current order
+    protected static final List<Product> orderItems = new ArrayList<>();
 
     //Add display Order method
     public static void displayOrder() {
@@ -134,6 +139,8 @@ public class OrderScreen {
         //Calculate the total price
         userSandwich.setTotalPrice(userSandwich.calculateTotalPrice());
 
+        //Add the sandwich to the current order
+        orderItems.add(userSandwich);
 
         //Print out the first user sandwich
         System.out.println(userSandwich);
@@ -153,6 +160,9 @@ public class OrderScreen {
 
         //Calculate the drink price
         drink.setPrice(drink.calculateDrinkPrice());
+
+        //Add the drink to the order
+        orderItems.add(drink);
 
         System.out.println(drink);
     }
@@ -174,13 +184,16 @@ public class OrderScreen {
         // Create new Chips object
         Chips userChips = new Chips(chips, chipPrice);
 
+        //Add the chips to the order
+        orderItems.add(userChips);
+
         // Display chips
         System.out.println(userChips);
     }
 
     //Add method for checking out
     public static void checkout() {
-        System.out.println("Checking out...");
+        CheckoutScreen.displayOrderDetails();
     }
 
     //Add method to cancel the order
