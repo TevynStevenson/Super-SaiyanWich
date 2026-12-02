@@ -1,0 +1,83 @@
+package com.pluralsight.util;
+
+import com.pluralsight.models.Product;
+
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+
+public class Receipt implements ReceiptWriter {
+
+    //Used for the file name, so it contains no spaces or special characters
+    private static final DateTimeFormatter FILE_TIME_FORMAT =
+            DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
+
+    //Used for the date printed inside the receipt
+    private static final DateTimeFormatter DISPLAY_TIME_FORMAT =
+            DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm a");
+
+    //Variables for the components of receipt
+    private String fileName;
+    private List<Product> orderItems;
+    private BigDecimal totalPrice;
+    private LocalDateTime createdAt;
+
+    //Constructor for receipt
+    public Receipt(List<Product> orderItems, BigDecimal totalPrice) {
+        this.orderItems = orderItems;
+        this.totalPrice = totalPrice;
+        this.createdAt = LocalDateTime.now();
+        this.fileName = "receipt-" + createdAt.format(FILE_TIME_FORMAT) + ".txt";
+    }
+
+    //Get file name
+    public String getFileName() {
+        return fileName;
+    }
+
+    //Build the text that will be written to the receipt file
+    public String generateReceipt() {
+
+        StringBuilder receipt = new StringBuilder();
+
+        receipt.append("""
+                ====================================
+                      SUPER SAIYAN-WICH RECEIPT
+                ====================================
+                """);
+
+        receipt.append("Date: ")
+                .append(createdAt.format(DISPLAY_TIME_FORMAT))
+                .append("\n\n");
+
+        //Each product already knows how to display its own details
+        for (Product item : orderItems) {
+            receipt.append(item).append("\n");
+        }
+
+        //Append new lines
+        //Generate receipt structure
+        receipt.append("------------------------------------\n");
+        receipt.append("ORDER TOTAL: $").append(totalPrice.setScale(2)).append("\n");
+        receipt.append("====================================\n");
+
+        return receipt.toString();
+    }
+
+    //Save the receipt text to a file
+    //Must override from Receipt interface
+    @Override
+    public void saveReceipt() {
+
+        //BufferedWriter/FileWriter
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
+            writer.write(generateReceipt());
+        } catch (IOException e) {
+            System.out.println("Could not save the receipt: " + e.getMessage());
+        }
+    }
+}
