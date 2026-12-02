@@ -47,6 +47,7 @@ public class Receipt implements ReceiptWriter {
         //Stringbuilder to design the receipt how I would like
         StringBuilder receipt = new StringBuilder();
 
+        //.Append to add to the design
         receipt.append("""
                 ====================================
                       SUPER SAIYAN-WICH RECEIPT
