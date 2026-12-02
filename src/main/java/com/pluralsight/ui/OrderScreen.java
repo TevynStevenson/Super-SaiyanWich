@@ -137,7 +137,11 @@ public class OrderScreen {
         );
 
         //Calculate the total price
-        userSandwich.setTotalPrice(userSandwich.calculateTotalPrice());
+        BigDecimal sandwichTotal = userSandwich.calculateTotalPrice();
+        userSandwich.setTotalPrice(sandwichTotal);
+
+        //Keep the inherited Product price in sync so checkout can total the order
+        userSandwich.setPrice(sandwichTotal);
 
         //Add the sandwich to the current order
         orderItems.add(userSandwich);
