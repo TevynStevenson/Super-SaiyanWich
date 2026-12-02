@@ -28,7 +28,8 @@ public class Receipt implements ReceiptWriter {
     private final int customerId;
 
     //Constructor for receipt
-    public Receipt(List<Product> orderItems, BigDecimal totalPrice) {
+    public Receipt(int customerId, List<Product> orderItems, BigDecimal totalPrice) {
+        this.customerId = customerId;
         this.orderItems = orderItems;
         this.totalPrice = totalPrice;
         this.createdAt = LocalDateTime.now();
