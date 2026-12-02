@@ -44,6 +44,7 @@ public class Receipt implements ReceiptWriter {
     //Build the text that will be written to the receipt file
     public String generateReceipt() {
 
+        //Stringbuilder to design the receipt how I would like
         StringBuilder receipt = new StringBuilder();
 
         receipt.append("""
