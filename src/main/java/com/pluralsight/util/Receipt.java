@@ -58,6 +58,11 @@ public class Receipt implements ReceiptWriter {
                 .append(createdAt.format(DISPLAY_TIME_FORMAT))
                 .append("\n\n");
 
+        receipt.append("Customer: ")
+                .append(customerId)
+                .append("\n\n");
+
+
         //Each product already knows how to display its own details
         for (Product item : orderItems) {
             receipt.append(item).append("\n");
