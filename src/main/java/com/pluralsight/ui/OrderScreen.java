@@ -22,7 +22,11 @@ public class OrderScreen {
         displayOrder(currentOrder);
     }
     //Add display Order method
-    public static void displayOrder() {
+    public static void displayOrder(Order order) {
+
+
+        //Save the order so all methods can use it
+        currentOrder = order;
 
         //Initialize scanner
         Scanner sc = new Scanner(System.in);
