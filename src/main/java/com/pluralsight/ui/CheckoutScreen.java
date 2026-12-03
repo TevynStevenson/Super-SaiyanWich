@@ -79,7 +79,14 @@ public class CheckoutScreen extends OrderScreen {
         Receipt receipt = new Receipt(orderItems, total);
 
         //Save the receipt to receipt file
-        receipt.saveReceipt();
+        boolean saved = receipt.saveReceipt();
+
+        //Add if statement for if the receipt can't be saved
+        //Add message saying order wasn't confirmed
+        if(!saved) {
+            System.out.println("Order was not confirmed because the receipt could not be saved.");
+            return;
+        }
 
         //Print confirm message
         System.out.println("Order confirmed.");
