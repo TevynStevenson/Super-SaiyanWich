@@ -1,6 +1,8 @@
 package com.pluralsight.ui;
 
 import com.pluralsight.SuperSaiyanWichApp;
+import com.pluralsight.models.Customer;
+import com.pluralsight.models.Order;
 
 import java.util.Scanner;
 
@@ -47,13 +49,22 @@ public class HomeScreen {
                 }
             }
         } catch (Exception e) {
-            System.out.println("Something went wrong" + e.getMessage());
+            System.out.println("Something went wrong" + " " + e.getMessage());
         }
     }
 
     //Add method for new order
     //Will need to make OrderScreen in order to run
     public static void createNewOrder() {
-        OrderScreen.displayOrder();
+
+        //Create a new customer
+        Customer customer = new Customer();
+
+        //Create a new order
+        Order order = customer.placeOrder();
+
+        //Display the order screen
+        OrderScreen.displayOrder(order);
+
     }
 }
