@@ -13,8 +13,8 @@ public class CheckoutScreen extends OrderScreen {
     public static void displayOrderDetails() {
 
         //An order with no items cannot be checked out
-        if (orderItems.isEmpty()) {
-            System.out.println("Your order is empty. Add something before checking out.");
+        if (currentOrder == null || currentOrder.getOrderItems().isEmpty()) {
+            System.out.println("Your order is empty. Add something before checking out");
             return;
         }
 
