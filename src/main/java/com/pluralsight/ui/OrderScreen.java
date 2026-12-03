@@ -3,12 +3,10 @@ package com.pluralsight.ui;
 import com.pluralsight.SuperSaiyanWichApp;
 import com.pluralsight.models.Chips;
 import com.pluralsight.models.Drink;
-import com.pluralsight.models.Product;
+import com.pluralsight.models.Order;
 import com.pluralsight.models.Sandwich;
 import com.pluralsight.models.Toppings;
-
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -21,6 +19,7 @@ public class OrderScreen {
     public static void displayOrder() {
         displayOrder(currentOrder);
     }
+
     //Add display Order method
     public static void displayOrder(Order order) {
 
@@ -106,65 +105,70 @@ public class OrderScreen {
     //Go inside sandwich class
     public static void addSandwich() {
 
-        //Select bread method
-        //Initialize bread variable to add to the sandwich
-        String bread = SandwichScreen.selectBread();
+        boolean addingSandwiches = true;
 
-        //Initialize size variable to add to the sandwich
-        int size = SandwichScreen.selectSize();
+        while (addingSandwiches) {
 
-        //Initialize meats variable to add to the sandwich
-        List<String> meats = SandwichScreen.selectMeat();
+            //Select bread method
+            //Initialize bread variable to add to the sandwich
+            String bread = SandwichScreen.selectBread();
 
-        //Initialize cheeses variable to add to the sandwich
-        List<String> cheeses = SandwichScreen.selectCheese();
+            //Initialize size variable to add to the sandwich
+            int size = SandwichScreen.selectSize();
 
-        //Initialize toppings variable to add to the sandwich
-        List<Toppings> toppings = SandwichScreen.selectToppings();
+            //Initialize meats variable to add to the sandwich
+            List<String> meats = SandwichScreen.selectMeat();
 
-        //Initialize sauces variable to add to the sandwich
-        List<String> sauces = SandwichScreen.selectSauces();
+            //Initialize cheeses variable to add to the sandwich
+            List<String> cheeses = SandwichScreen.selectCheese();
 
-        //Initialize sides variables to add to the sandwich
-        List<String> sides = SandwichScreen.selectSides();
+            //Initialize toppings variable to add to the sandwich
+            List<Toppings> toppings = SandwichScreen.selectToppings();
 
-        //Initialize if the sandwich was toasted, add to the sandwich
-        boolean toasted = SandwichScreen.selectToasted();
+            //Initialize sauces variable to add to the sandwich
+            List<String> sauces = SandwichScreen.selectSauces();
 
-        // Create Sandwich
-        Sandwich userSandwich = new Sandwich(
-                bread,
-                size,
-                meats,
-                cheeses,
-                toppings,
-                sauces,
-                sides,
-                BigDecimal.ZERO,
-                toasted
-        );
+            //Initialize sides variables to add to the sandwich
+            List<String> sides = SandwichScreen.selectSides();
 
-        //Calculate the total price
-        BigDecimal sandwichTotal = userSandwich.calculateTotalPrice();
-        userSandwich.setTotalPrice(sandwichTotal);
+            //Initialize if the sandwich was toasted, add to the sandwich
+            boolean toasted = SandwichScreen.selectToasted();
 
-        //Keep the inherited Product price in sync so checkout can total the order
-        userSandwich.setPrice(sandwichTotal);
+            // Create Sandwich
+            Sandwich userSandwich = new Sandwich(
+                    bread,
+                    size,
+                    meats,
+                    cheeses,
+                    toppings,
+                    sauces,
+                    sides,
+                    BigDecimal.ZERO,
+                    toasted
+            );
 
-        //Add the sandwich to the current order
-        orderItems.add(userSandwich);
+            //Calculate the total price
+            BigDecimal sandwichTotal = userSandwich.calculateTotalPrice();
+            userSandwich.setTotalPrice(sandwichTotal);
 
-        //Print out the first user sandwich
-        System.out.println(userSandwich);
+            //Keep the inherited Product price in sync so checkout can total the order
+            userSandwich.setPrice(sandwichTotal);
 
-        //Ask user if they want another sandwich
-        SandwichScreen.anotherSandwich();
+            //Add the sandwich to the current order
+            currentOrder.addItem(userSandwich);
+
+            //Print out the user sandwich
+            System.out.println(userSandwich);
+
+            //Ask user if they want another sandwich
+            addingSandwiches = SandwichScreen.anotherSandwich();
+        }
 
     }
 
     //Add method for a drink
     public static void addDrink() {
-        String size =  DrinkScreen.selectSize();
+        String size = DrinkScreen.selectSize();
 
         List<String> flavor = DrinkScreen.selectFlavor();
 
@@ -174,7 +178,7 @@ public class OrderScreen {
         drink.setPrice(drink.calculateDrinkPrice());
 
         //Add the drink to the order
-        orderItems.add(drink);
+        currentOrder.addItem(drink);
 
         System.out.println(drink);
     }
@@ -197,7 +201,7 @@ public class OrderScreen {
         Chips userChips = new Chips(chips, chipPrice);
 
         //Add the chips to the order
-        orderItems.add(userChips);
+        currentOrder.addItem(userChips);
 
         // Display chips
         System.out.println(userChips);
@@ -210,7 +214,11 @@ public class OrderScreen {
 
     //Add method to cancel the order
     public static void cancelOrder() {
+        if (currentOrder != null) {
+            currentOrder.getOrderItems().clear();
+        }
         System.out.println("Order cancelled.");
+
     }
 }
 
