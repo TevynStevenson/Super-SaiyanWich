@@ -1,7 +1,5 @@
 package com.pluralsight.models;
 
-import com.pluralsight.ui.OrderScreen;
-import java.util.Random;
 
 public class Customer {
 
