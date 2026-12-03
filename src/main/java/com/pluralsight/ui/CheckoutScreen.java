@@ -25,7 +25,7 @@ public class CheckoutScreen extends OrderScreen {
                 ====================================""");
 
         //Each item's toString displays its own details and price
-        for (Product item : orderItems) {
+        for (Product item : currentOrder.getOrderItems()) {
             System.out.println(item);
         }
 
@@ -59,7 +59,7 @@ public class CheckoutScreen extends OrderScreen {
         BigDecimal total = BigDecimal.ZERO;
 
         //Add the price of every product in the order
-        for (Product item : orderItems) {
+        for (Product item : currentOrder.getOrderItems()) {
             if (item.getPrice() != null) {
                 total = total.add(item.getPrice());
             }
@@ -75,8 +75,9 @@ public class CheckoutScreen extends OrderScreen {
 
         //Initialize variable for total
         //BigDecimal
-        BigDecimal total = displayTotalPrice();
-        Receipt receipt = new Receipt(orderItems, total);
+        //Initialize variable for total
+        BigDecimal total = currentOrder.calculateTotal();
+        Receipt receipt = new Receipt(currentOrder.getCustomer().getCustomerId(), currentOrder.getOrderItems(), total);
 
         //Save the receipt to receipt file
         boolean saved = receipt.saveReceipt();
@@ -93,7 +94,7 @@ public class CheckoutScreen extends OrderScreen {
         System.out.println("Receipt saved to: " + receipt.getFileName());
 
         //The order is complete. Return to the home screen
-        orderItems.clear();
+        currentOrder.getOrderItems().clear();
         SuperSaiyanWichApp.start();
     }
 
@@ -101,7 +102,7 @@ public class CheckoutScreen extends OrderScreen {
     public static void cancelOrder() {
 
         //Discard the current order
-        orderItems.clear();
+        currentOrder.getOrderItems().clear();
         System.out.println("Order cancelled.");
 
         // Ask if customer wants to exit the application
