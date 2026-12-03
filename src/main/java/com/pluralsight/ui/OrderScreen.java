@@ -17,6 +17,10 @@ public class OrderScreen {
     // Holds every product the customer adds to the current order
     protected static Order currentOrder;
 
+    //Add method to display current order
+    public static void displayOrder() {
+        displayOrder(currentOrder);
+    }
     //Add display Order method
     public static void displayOrder() {
 
