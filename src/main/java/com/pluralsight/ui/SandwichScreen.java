@@ -475,25 +475,12 @@ public class SandwichScreen {
     }
 
     //Add method for if the user wants to input another sandwich
-    public static void anotherSandwich() {
+    public static boolean anotherSandwich() {
 
         //Prompt user to input if they would like another sandwich
-        System.out.println("Would you like to add another Sandwich?");
+        System.out.println("Would you like to add another Sandwich? (Yes/No)");
         String choice = sc.next();
 
-        //Add if statement
-        //If yes build new sandwich
-        // select______;
-        if (choice.equals("Yes")) {
-            selectBread();
-            selectSize();
-            selectMeat();
-            selectCheese();
-            selectToppings();
-            selectSauces();
-            selectToasted();
-        } else if (choice.equals("No")) {
-            OrderScreen.displayOrder();
-        }
+        return choice.equalsIgnoreCase("Yes");
     }
 }
