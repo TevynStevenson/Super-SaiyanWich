@@ -15,7 +15,7 @@ import java.util.Scanner;
 public class OrderScreen {
 
     // Holds every product the customer adds to the current order
-    protected static final List<Product> orderItems = new ArrayList<>();
+    protected static Order currentOrder;
 
     //Add display Order method
     public static void displayOrder() {
