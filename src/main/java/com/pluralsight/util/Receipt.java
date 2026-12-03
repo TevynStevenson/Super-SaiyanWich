@@ -85,8 +85,10 @@ public class Receipt implements ReceiptWriter {
         //BufferedWriter/FileWriter
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
             writer.write(generateReceipt());
+            return true;
         } catch (IOException e) {
             System.out.println("Could not save the receipt: " + e.getMessage());
+            return false;
         }
     }
 }
