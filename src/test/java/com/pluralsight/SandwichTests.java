@@ -1,7 +1,6 @@
 package com.pluralsight;
 
-import com.pluralsight.models.Chips;
-import com.pluralsight.models.Drink;
+
 import com.pluralsight.models.Sandwich;
 import org.junit.jupiter.api.Test;
 
