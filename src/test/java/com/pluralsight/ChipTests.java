@@ -13,7 +13,7 @@ public class ChipTests {
     public void calculateTotalPrice_shouldAddChips(){
         Chips chips = new Chips(
                 "Doritos Nacho Cheese",
-                new BigDecimal(1.50)
+                new BigDecimal("1.50")
         );
         BigDecimal expected = new BigDecimal("1.50");
 
