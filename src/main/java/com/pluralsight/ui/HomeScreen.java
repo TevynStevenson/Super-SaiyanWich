@@ -1,5 +1,6 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.ConsoleColors;
 import com.pluralsight.SuperSaiyanWichApp;
 import com.pluralsight.models.Customer;
 import com.pluralsight.models.Order;
@@ -13,6 +14,7 @@ public class HomeScreen {
 
     //Add method to display the homescreen
     public static void displayHomeMenu() {
+
         //Import scanner
         Scanner sc = new Scanner(System.in);
 
@@ -22,24 +24,30 @@ public class HomeScreen {
 
             //Add while loop to keep app running unless exited
             while (appRunning) {
-                //Get user to input what they would like to do
-                System.out.println("Welcome to the Super Saiyan-Wich App");
-                Thread.sleep(500);
-                System.out.println("""
-                        Which would you like to do?:
-                        1) New Order
-                        2) Exit""");
+                //Add console colors class to add design to homescreen
+                ConsoleColors.lightningBorder();
+
+                ConsoleColors.yellowMessage(
+                        "       WELCOME TO SUPER SAIYAN-WICH!"
+                );
+
+                System.out.println();
+                System.out.println("1. Start New Order");
+                System.out.println("0. Exit");
+
+                ConsoleColors.lightningBorder();
+                System.out.print("Choose your destiny: ");
 
                 //Save user input
                 int choice = sc.nextInt();
 
-                //Add switch statement for 1 or 2
-                //1 = CreateNewOrder, 2 = Exit
+                //Add switch statement for 1 or 0
+                //1 = CreateNewOrder, 0 = Exit
                 switch (choice) {
                     case 1:
                         createNewOrder();
                         break;
-                    case 2:
+                    case 0:
                         appRunning = false;
                         SuperSaiyanWichApp.exit();
                         break;
