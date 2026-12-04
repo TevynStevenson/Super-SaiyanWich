@@ -407,7 +407,8 @@ public class SandwichScreen {
                     3) Pasta Salad
                     4) Soup
                     5) Onion Rings
-                    6) No Side""");
+                    6) Sentu Bean
+                    7) No Side""");
 
             //Save users input
             int choice = sc.nextInt();
@@ -435,7 +436,11 @@ public class SandwichScreen {
                     addingSides = false;
                     break;
                 case 6:
-                    System.out.println("No added sides");
+                    sides.add("Sentu Bean");
+                    addingSides = false;
+                    break;
+                case 7:
+                    System.out.println("No side selected.");
                     addingSides = false;
                     break;
                 case 0:
