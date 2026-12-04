@@ -30,8 +30,8 @@ The app also includes a Super Saiyan-themed console experience with ANSI colors,
 ```text
 Super-SaiyanWich/
 ├── docs/
-│   ├── Initial UML Digram.png
-│   └── Final UML Diagram. Made with LucidChart.jpeg
+│   ├── Initial UML Digram made with MermaidAi.png
+│   └── Final UML Diagram made with LucidChart.png
 ├── src/
 │   ├── main/
 │   │   └── java/
@@ -159,8 +159,8 @@ com.pluralsight.SuperSaiyanWichApp
 
 ## UML Diagrams
 
-- **Initial UML:** `docs/Initial UML Digram.png`
-- **Final UML:** `docs/Final UML Diagram. Made with LucidChart.jpeg`
+- **Initial UML:** `docs/Initial UML Digram made with MermaidAi.png`
+- **Final UML:** `docs/Final UML Diagram made with LucidChart.png`
 
 ## Key Classes
 
