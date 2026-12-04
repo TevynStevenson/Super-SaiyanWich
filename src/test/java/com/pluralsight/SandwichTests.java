@@ -92,7 +92,7 @@ public class SandwichTests {
                 BigDecimal.ZERO,
                 false
         );
-        //Base 7.00 + Meat 3.00 + Cheese 2.20 = 12.20
+        //Base 7.00 + Meat 3.00 + Cheese 2.20 = 12.10
         BigDecimal expected = new BigDecimal("12.10");
 
         BigDecimal actual = sandwich.calculateTotalPrice();
