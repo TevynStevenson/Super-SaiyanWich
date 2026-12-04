@@ -36,7 +36,7 @@ public class HomeScreen {
                 System.out.println("0. Exit");
 
                 ConsoleColors.lightningBorder();
-                System.out.print("Choose your destiny: ");
+                System.out.print("Will you eat like a Saiyan: ");
 
                 //Save user input
                 int choice = sc.nextInt();
